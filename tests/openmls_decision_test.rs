@@ -4,7 +4,13 @@
 //! Sonaraim Group Ratchet stays synchronous and DID-string keyed (no storage
 //! provider, credential bundle, or Welcome/Commit flow), rotation is
 //! deterministic across independent instances, and purged epochs stay
-//! unrecoverable. Re-evaluation is tracked in issue #16.
+//! unrecoverable.
+//!
+//! Re-evaluated in issue #16 on 2026-12-04 against `openmls` 0.9.2 and
+//! `openmls_rust_crypto` 0.6.0: the provider still pins `ed25519-dalek ^2.0`
+//! and now also `sha2 ^0.11`, `hkdf ^0.13`, `hmac ^0.13` and `rand_core ^0.10`
+//! against this crate's audited set, so these guarantees stay and adoption
+//! stays deferred.
 
 use sonaraim_protocol::mls_group::{MlsError, MlsGroupState};
 
