@@ -12,7 +12,8 @@
   `subtle`, `zeroize`, plus `wasm-bindgen` on the opt-in `wasm` target only.
   Home-made SHA-256, HMAC, AEAD, and signature constructions are forbidden;
   OpenMLS stays **deferred** (adoption evaluated with evidence in issue #15;
-  re-evaluation tracked in issue #16) and the group module is honestly named
+  re-evaluated on 2026-12-04 in issue #16 against `openmls` 0.9.2 / `openmls_rust_crypto` 0.6.0 —
+  the provider still pins `ed25519-dalek ^2.0`, `sha2 ^0.11`, `hkdf`/`hmac ^0.13`) and the group module is honestly named
   "Sonaraim Group Ratchet".
   `sha2`, `rand` (+ `rand_core`, `getrandom`/`OsRng`), `subtle`, `zeroize`. Home-made SHA-256,
   HMAC, AEAD, and signature constructions are forbidden; OpenMLS stays
