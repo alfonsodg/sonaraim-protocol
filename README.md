@@ -12,6 +12,18 @@
 
 ---
 
+## 🧭 What this service does
+
+- **Does**: defines the wire contracts and the cryptography every other service uses — Sealed Sender envelopes, Ed25519/X25519/ChaCha20-Poly1305 primitives behind a single `CryptoProvider` seam, RFC 8785 JCS card signing, ristretto255 OPRF with DLEQ proofs, PSI, and the `Sonaraim Card` schema with canonical test vectors.
+- **Does not**: run a server, store messages, or talk to end users. It is a library: nothing here listens on a port.
+- **Talks to**: nothing at runtime. `sonaraim-node`, `sonaraim-b2b`, `sonaraim-admin` and `sonaraim-app` consume it as a crate (and through the WASM/TypeScript bridge).
+
+**Ecosystem**: [Coordinator `alfonsodg/sonaraim`](https://github.com/alfonsodg/sonaraim) · [`sonaraim-protocol`](https://github.com/alfonsodg/sonaraim-protocol) · [`sonaraim-node`](https://github.com/alfonsodg/sonaraim-node) · [`sonaraim-b2b`](https://github.com/alfonsodg/sonaraim-b2b) · [`sonaraim-admin`](https://github.com/alfonsodg/sonaraim-admin) · [`sonaraim-app`](https://github.com/alfonsodg/sonaraim-app)
+**Live endpoint**: none — this is a library with no public endpoint.
+**Docs**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DIAGRAMS.md](docs/DIAGRAMS.md) · [docs/STANDARDS.md](docs/STANDARDS.md)
+
+---
+
 ## ⚡ Key Capabilities
 
 - **Sealed Sender Envelopes (`src/envelope.rs`)**: Blinded routing contracts using anonymous mailbox identifiers, fresh ephemeral-static X25519 Diffie-Hellman, HKDF-SHA256 key derivation, and ChaCha20-Poly1305 sealed group-ratchet ciphertexts.
